@@ -28,6 +28,7 @@ export function loadConfig(configPath, codeRoot = defaultCodeRoot()) {
     status_path: path.join(codeRoot, "plan-stack.status.json"),
     events_path: path.join(codeRoot, "plan-stack.events.jsonl"),
     plans_dir: path.join(codeRoot, "plan-stack", "plans"),
+    coordination_url: "http://127.0.0.1:17359",
   };
 
   if (!fs.existsSync(configPath)) {

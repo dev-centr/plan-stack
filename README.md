@@ -91,6 +91,7 @@ Dock the same overview inside [DevCentr harness](https://github.com/dev-centr/ha
 
 ## Related
 
+- [coordination](https://github.com/dev-centr/coordination) — plan tree. A phase points at a node there; this queue keeps the estimate and the live status
 - [wait-hub](https://github.com/dev-centr/wait-hub) — wait-for-completion bus
 - [harness](https://github.com/dev-centr/harness) — desk modes + plan-queue dock
 - [hive-watch](https://github.com/dev-centr/hive-watch) — hive remotes status

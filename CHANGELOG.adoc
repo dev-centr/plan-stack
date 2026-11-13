@@ -2,6 +2,14 @@
 
 :toc:
 
+== 2026-11-12
+
+=== Wait rows point at plan nodes
+
+* Saving a phase writes its title into the coordination database once, then updates only the wait: estimate, status, and wait-hub id.
+* Each phase keeps `planNodeId`. The queue does not replace a title the plan tree already has.
+* When `coordinationd` is not running, the JSON plan file remains the copy this daemon reads.
+
 == 2026-09-10 — Initial plan-stack skeleton
 
 * New machine-local **plan-stack** daemon (`plan-stackd`) on port **17358**: speculative multi-phase plans with ETA-sized stacks.

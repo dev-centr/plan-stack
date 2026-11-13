@@ -11,9 +11,13 @@ Agents / harness panel / standalone UI / CLI
    plan-stackd — plan graph + ETA stacks + recalc
         │
         ├── optional wait-hub bind (phase.waitHubId → poll completion)
+        ├── coordination database (127.0.0.1:17359) when it is up
+        │     plan title is stored there once; the phase keeps planNodeId
+        │     and only the estimate, status, and wait-hub id are updated after that
         └── $CODE_ROOT/plan-stack.status.json
             $CODE_ROOT/plan-stack.events.jsonl
             $CODE_ROOT/plan-stack/plans/*.json
+            JSON remains the copy this daemon reads when coordination is down
 ```
 
 | Concern | Product |

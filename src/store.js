@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { scheduleMirror } from "./coordination-client.js";
 
 export const PHASE_STATUSES = new Set([
   "pending",
@@ -87,10 +88,18 @@ export function createStore(config) {
     return payload;
   }
 
+  function linkPlanNodes(plan) {
+    for (const phase of plan.phases || []) {
+      if (!phase.planNodeId) phase.planNodeId = phase.id;
+    }
+  }
+
   function save(plan) {
+    linkPlanNodes(plan);
     plan.updatedAt = nowIso();
     fs.writeFileSync(planPath(plan.id), `${JSON.stringify(plan, null, 2)}\n`, "utf8");
     writeStatusSummary();
+    scheduleMirror(config.coordination_url, plan);
     return plan;
   }
 
