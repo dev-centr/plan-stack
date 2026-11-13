@@ -4,6 +4,10 @@
 
 == 2026-11-12
 
+=== Help is prohelp
+
+* `plan-stack` with no arguments renders `help/plan-stack.sdl` with the `prohelp` executable. The program does not keep a second help string.
+
 === Schedule columns name the plan command
 
 * The first screen says this process draws wait columns. The plan and the wait row are `agent-coordinator`.

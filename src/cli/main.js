@@ -1,3 +1,6 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { defaultCodeRoot, defaultConfigPath, loadConfig } from "../config.js";
 
@@ -7,10 +10,10 @@ function parseArgs(argv) {
   const args = { cmd: "", rest: [], codeRoot: defaultCodeRoot(), configPath: "", base: "" };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "--code-root") args.codeRoot = argv[++i];
-    else if (a === "--config") args.configPath = argv[++i];
-    else if (a === "--base") args.base = argv[++i];
-    else if (a === "--version") {
+    if (a === "--code-root" || a === "-code-root") args.codeRoot = argv[++i];
+    else if (a === "--config" || a === "-config") args.configPath = argv[++i];
+    else if (a === "--base" || a === "-base") args.base = argv[++i];
+    else if (a === "--version" || a === "-version") {
       console.log(VERSION);
       process.exit(0);
     } else if (a === "--help" || a === "-h") {
@@ -24,38 +27,13 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`Schedule columns ${VERSION}
-
-Draws each session as a column of waits. The height of a step is how long it is estimated to take.
-The plan those steps belong to is agent-coordinator. When that database is not running, this process keeps reading its JSON files.
-Those files are this process's copy of the schedule. They are not the routine ledger. The routine ledger is recurring work in git.
-
-Start the columns
-  node bin/plan-stackd.js --serve
-      Opens http://127.0.0.1:17358
-
-Then
-  node bin/plan-stack.js overview
-      Prints the columns.
-  node bin/plan-stack.js list
-
-The plan and the wait row
-  agent-coordinator plan boards
-  agent-coordinator schedule wait --board ID --node ID
-
-Other
-  health
-  status
-  get <planId>
-  upsert --harness ID --session ID [--title T] [--json FILE|-]
-  insert <planId> --after PHASE|--before PHASE --json FILE|-
-  replace <planId> <phaseId> --json FILE|-
-  patch <planId> <phaseId> --json FILE|-
-  complete <planId> <phaseId> [--failed]
-  recalc <planId> [phaseId...]
-  seed   demo columns for an empty machine
-  remove <planId>
-`);
+  const sdl = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../help/plan-stack.sdl");
+  const result = spawnSync("prohelp", ["-f", sdl, "?"], { stdio: "inherit" });
+  if (result.error || result.status !== 0) {
+    console.error("Help for this command is " + sdl);
+    console.error("Run: prohelp -f \"" + sdl + "\" ?");
+    process.exit(result.status || 1);
+  }
 }
 
 async function readJsonArg(rest) {
@@ -72,7 +50,10 @@ async function readJsonArg(rest) {
 }
 
 function flagValue(rest, name) {
-  const i = rest.indexOf(name);
+  const dashed = name.startsWith("-") ? name : "--" + name;
+  const single = dashed.startsWith("--") ? "-" + dashed.slice(2) : dashed;
+  let i = rest.indexOf(dashed);
+  if (i < 0) i = rest.indexOf(single);
   return i >= 0 ? rest[i + 1] : null;
 }
 
