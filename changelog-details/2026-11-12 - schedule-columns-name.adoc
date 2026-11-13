@@ -1,0 +1,9 @@
+= 2026-11-12
+
+== Schedule columns name the plan command
+
+The first screen of this process says it draws columns of waits. The plan those waits belong to is the `agent-coordinator` command.
+
+* `agent-coordinator plan` is the tree. `agent-coordinator schedule wait` writes the estimate, the status, and the wait-hub id on a node.
+* When that database is down, this process still reads `$CODE_ROOT/plan-stack/plans/*.json`.
+* Those JSON files are not the routine ledger. The routine ledger is recurring work stored in git.

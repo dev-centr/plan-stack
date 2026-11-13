@@ -24,13 +24,28 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`plan-stack ${VERSION} — CLI for the plan-stack daemon
+  console.log(`Schedule columns ${VERSION}
 
-Commands:
+Draws each session as a column of waits. The height of a step is how long it is estimated to take.
+The plan those steps belong to is agent-coordinator. When that database is not running, this process keeps reading its JSON files.
+Those files are this process's copy of the schedule. They are not the routine ledger. The routine ledger is recurring work in git.
+
+Start the columns
+  node bin/plan-stackd.js --serve
+      Opens http://127.0.0.1:17358
+
+Then
+  node bin/plan-stack.js overview
+      Prints the columns.
+  node bin/plan-stack.js list
+
+The plan and the wait row
+  agent-coordinator plan boards
+  agent-coordinator schedule wait --board ID --node ID
+
+Other
   health
   status
-  overview
-  list
   get <planId>
   upsert --harness ID --session ID [--title T] [--json FILE|-]
   insert <planId> --after PHASE|--before PHASE --json FILE|-
@@ -38,7 +53,7 @@ Commands:
   patch <planId> <phaseId> --json FILE|-
   complete <planId> <phaseId> [--failed]
   recalc <planId> [phaseId...]
-  seed   demo plans for empty machine
+  seed   demo columns for an empty machine
   remove <planId>
 `);
 }

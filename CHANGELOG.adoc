@@ -4,13 +4,21 @@
 
 == 2026-11-12
 
+=== Schedule columns name the plan command
+
+* The first screen says this process draws wait columns. The plan and the wait row are `agent-coordinator`.
+* When that database is down, this process still reads its JSON files. Those files are not the routine ledger.
+* Detail: link:changelog-details/2026-11-12%20-%20schedule-columns-name.adoc[Schedule columns name the plan command].
+
 === Wait rows point at plan nodes
 
 * Saving a phase writes its title into the coordination database once, then updates only the wait: estimate, status, and wait-hub id.
 * Each phase keeps `planNodeId`. The queue does not replace a title the plan tree already has.
 * When `coordinationd` is not running, the JSON plan file remains the copy this daemon reads.
 
-== 2026-09-10 — Initial plan-stack skeleton
+== 2026-09-10
+
+=== Initial plan-stack skeleton
 
 * New machine-local **plan-stack** daemon (`plan-stackd`) on port **17358**: speculative multi-phase plans with ETA-sized stacks.
 * Core API: upsert plan, insert/replace/patch/complete phases, recalculate dependents; overview grouped by harness → session.
