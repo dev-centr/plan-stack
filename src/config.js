@@ -28,7 +28,7 @@ export function loadConfig(configPath, codeRoot = defaultCodeRoot()) {
     status_path: path.join(codeRoot, "plan-stack.status.json"),
     events_path: path.join(codeRoot, "plan-stack.events.jsonl"),
     plans_dir: path.join(codeRoot, "plan-stack", "plans"),
-    coordination_url: "http://127.0.0.1:17359",
+    coordinator_url: "http://127.0.0.1:17359",
   };
 
   if (!fs.existsSync(configPath)) {
@@ -45,6 +45,7 @@ export function loadConfig(configPath, codeRoot = defaultCodeRoot()) {
     status_path: raw.status_path || path.join(root, "plan-stack.status.json"),
     events_path: raw.events_path || path.join(root, "plan-stack.events.jsonl"),
     plans_dir: raw.plans_dir || path.join(root, "plan-stack", "plans"),
+    coordinator_url: raw.coordinator_url || raw.coordination_url || defaults.coordinator_url,
   };
 }
 

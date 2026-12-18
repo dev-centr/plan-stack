@@ -1,6 +1,6 @@
 # Architecture (one-pager)
 
-**plan-stack** is the schedule-column process for `agent-coordinator`. Agents register multi-phase waits sized by estimate, then go silent while earlier remote work completes. The plan tree is the coordination database. Sibling to [wait-hub](https://github.com/dev-centr/wait-hub) (atomic wait-for-completion).
+**plan-stack** is the schedule-column process for `interagent-coordinator`. Agents register multi-phase waits sized by estimate, then go silent while earlier remote work completes. The plan tree is the interagent-coordinator database. Sibling to [wait-hub](https://github.com/dev-centr/wait-hub) (atomic wait-for-completion).
 
 ## Hot path (v1)
 
@@ -11,13 +11,13 @@ Agents / harness panel / standalone UI / CLI
    plan-stackd — plan graph + ETA stacks + recalc
         │
         ├── optional wait-hub bind (phase.waitHubId → poll completion)
-        ├── agent-coordinator database (127.0.0.1:17359) when it is up
+        ├── interagent-coordinator database (127.0.0.1:17359) when it is up
         │     plan title is stored there once; the phase keeps planNodeId
         │     and only the estimate, status, and wait-hub id are updated after that
         └── $CODE_ROOT/plan-stack.status.json
             $CODE_ROOT/plan-stack.events.jsonl
             $CODE_ROOT/plan-stack/plans/*.json
-            JSON remains the copy this process reads when agent-coordinator is down.
+            JSON remains the copy this process reads when interagent-coordinator is down.
             Those files are not the routine ledger.
 ```
 

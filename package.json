@@ -1,7 +1,7 @@
 {
   "name": "plan-stack",
   "version": "0.1.0",
-  "description": "Schedule columns for agent-coordinator: session columns sized by estimated wait; consumes wait-hub for completion",
+  "description": "Schedule columns for interagent-coordinator: session columns sized by estimated wait; consumes wait-hub for completion",
   "private": true,
   "type": "module",
   "bin": {

@@ -1,7 +1,7 @@
 command "plan-stack" {
     title "plan-stack"
     summary "Columns of waits. The height of a step is the estimate."
-    description "The plan those steps belong to is agent-coordinator. When that database is not running, this process keeps reading its JSON files. Those files are this process's copy of the schedule. They are not the routine ledger."
+    description "The plan those steps belong to is interagent-coordinator. When that database is not running, this process keeps reading its JSON files. Those files are this process's copy of the schedule. They are not the routine ledger."
     homepage "https://github.com/dev-centr/plan-stack"
     docs "https://github.com/dev-centr/plan-stack#cli"
     issues "https://github.com/dev-centr/plan-stack/issues"
@@ -14,9 +14,9 @@ command "plan-stack" {
         example "List the plans" "node bin/plan-stack.js list"
     }
     topic "plan" {
-        summary "The plan and the wait row live on agent-coordinator"
-        example "List plans" "agent-coordinator plan boards"
-        example "Write a wait" "agent-coordinator schedule wait -board ID -node ID"
+        summary "The plan and the wait row live on interagent-coordinator"
+        example "List plans" "interagent-coordinator plan boards"
+        example "Write a wait" "interagent-coordinator schedule wait -board ID -node ID"
     }
     topic "edits" {
         summary "Change a column"

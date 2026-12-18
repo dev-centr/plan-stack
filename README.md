@@ -8,7 +8,7 @@
 
 # plan-stack
 
-Schedule columns for [agent-coordinator](https://github.com/dev-centr/coordination). Each session is a column of waits, and the height of a step is the estimate.
+Schedule columns for [interagent-coordinator](https://github.com/dev-centr/interagent-coordinator). Each session is a column of waits, and the height of a step is the estimate.
 
 [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.adoc) · [wait-hub](https://github.com/dev-centr/wait-hub) · [harness](https://github.com/dev-centr/harness)
 
@@ -30,7 +30,7 @@ Schedule columns for [agent-coordinator](https://github.com/dev-centr/coordinati
 
 Most agent wall-clock time is waiting on CI or other remote work. This program draws those waits: phases stack top to start and bottom to end, and the cell height is the estimated wait. When an estimate breaks, dependents show a recalculating state, then new steps animate into the gap.
 
-The plan itself is `agent-coordinator` in the [coordination](https://github.com/dev-centr/coordination) repository. `agent-coordinator plan` is the tree. `agent-coordinator schedule wait` writes the wait on a step. This process keeps JSON files when that database is not running. Those files are its copy of the schedule. They are not the [routine ledger](https://github.com/dev-centr/agent-rules/blob/main/docs/modules/agent-rules/pages/design/routine-ledger.adoc). The routine ledger is recurring work in git.
+The plan itself is `interagent-coordinator` in the [interagent-coordinator](https://github.com/dev-centr/interagent-coordinator) repository. `interagent-coordinator plan` is the tree. `interagent-coordinator schedule wait` writes the wait on a step. This process keeps JSON files when that database is not running. Those files are its copy of the schedule. They are not the [routine ledger](https://github.com/dev-centr/agent-rules/blob/main/docs/modules/agent-rules/pages/design/routine-ledger.adoc). The routine ledger is recurring work in git.
 
 This is not [wait-hub](https://github.com/dev-centr/wait-hub). wait-hub is the atomic wait/event bus. A phase may name a wait-hub id for completion. See [ADR 0001](docs/adr/0001-not-wait-hub.md).
 
@@ -93,7 +93,7 @@ Dock the same overview inside [DevCentr harness](https://github.com/dev-centr/ha
 
 ## Related
 
-- [coordination](https://github.com/dev-centr/coordination) — `agent-coordinator plan` and `agent-coordinator schedule`. A column points at a plan node; this view keeps the estimate
+- [interagent-coordinator](https://github.com/dev-centr/interagent-coordinator) — `interagent-coordinator plan` and `interagent-coordinator schedule`. A column points at a plan node; this view keeps the estimate
 - [wait-hub](https://github.com/dev-centr/wait-hub) — wait-for-completion bus
 - [harness](https://github.com/dev-centr/harness) — desk modes + plan-queue dock
 - [hive-watch](https://github.com/dev-centr/hive-watch) — hive remotes status

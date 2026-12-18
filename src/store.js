@@ -99,7 +99,7 @@ export function createStore(config) {
     plan.updatedAt = nowIso();
     fs.writeFileSync(planPath(plan.id), `${JSON.stringify(plan, null, 2)}\n`, "utf8");
     writeStatusSummary();
-    scheduleMirror(config.coordination_url, plan);
+    scheduleMirror(config.coordinator_url || config.coordination_url, plan);
     return plan;
   }
 

@@ -1,6 +1,6 @@
 import http from "node:http";
 
-/** Send schedule rows to the coordination database. The plan title is created once there; later calls update the wait only. */
+/** Send schedule rows to the interagent-coordinator database. The plan title is created once there; later calls update the wait only. */
 export function scheduleMirror(base, plan) {
   if (!base || !plan) return;
   let url;
