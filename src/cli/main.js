@@ -27,11 +27,11 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  const sdl = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../help/plan-stack.sdl");
-  const result = spawnSync("prohelp", ["-f", sdl, "?"], { stdio: "inherit" });
+  const kdl = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../help/plan-stack.kdl");
+  const result = spawnSync("prohelp", ["-f", kdl, "-help"], { stdio: "inherit" });
   if (result.error || result.status !== 0) {
-    console.error("Help for this command is " + sdl);
-    console.error("Run: prohelp -f \"" + sdl + "\" ?");
+    console.error("Help for this command is " + kdl);
+    console.error("Run: prohelp -f \"" + kdl + "\" -help");
     process.exit(result.status || 1);
   }
 }
