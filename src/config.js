@@ -10,7 +10,6 @@ export const DEFAULT_WAIT_HUB_URL = "http://127.0.0.1:17357";
 export function defaultCodeRoot() {
   return (
     process.env.CODE_ROOT ||
-    process.env.code ||
     (process.platform === "win32" ? "C:\\code" : path.join(os.homedir(), "code"))
   );
 }

@@ -41,9 +41,9 @@ This is not [wait-hub](https://github.com/dev-centr/wait-hub). wait-hub is the a
 Prerequisites: Node 20+.
 
 ```powershell
-git clone https://github.com/dev-centr/plan-stack.git "$env:code\github.com\dev-centr\plan-stack"
-cd "$env:code\github.com\dev-centr\plan-stack"
-node bin/plan-stackd.js --write-config --code-root $env:code
+git clone https://github.com/dev-centr/plan-stack.git "$env:CODE_ROOT\github.com\dev-centr\plan-stack"
+cd "$env:CODE_ROOT\github.com\dev-centr\plan-stack"
+node bin/plan-stackd.js --write-config --code-root $env:CODE_ROOT
 node bin/plan-stackd.js --serve
 ```
 

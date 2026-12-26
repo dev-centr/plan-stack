@@ -2,6 +2,12 @@
 
 :toc:
 
+== 2026-12-25
+
+=== Hive root env is CODE_ROOT only
+
+* `defaultCodeRoot` and the README clone example read `CODE_ROOT` only.
+
 == 2026-12-18
 
 === Point plan references to interagent-coordinator
